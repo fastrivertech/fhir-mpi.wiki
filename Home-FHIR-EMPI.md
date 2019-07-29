@@ -29,7 +29,7 @@ Will build detailed scenarios and messages
 
 **7.**"Question on compartments too - client assumes the responsibility for processing - those on the call think that compartment should NOT span all linked content, sometimes doing it, and other times not would be unpredictable (including over federated servers)"
 
-
+Need more clarification on it
 
 **8.**"Is this paper intended to really be covering the EMPI usage - and at present covering the impacts of merge/link"
 
