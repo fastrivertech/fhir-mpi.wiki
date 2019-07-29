@@ -21,12 +21,18 @@ There are two different levels of merge operation in an EMPI system, merge two s
   
 **5.**"Unlink, a good start, but much more detail to go in"
 
+Will build detailed scenarios and messages
+
 **6.**"Link/unlink is more simple as noted, but the impact on searching needs to be noted, specifically that the FHIR client needs to do more work when seeking referenced content"
      
+Will build detailed scenarios and messages
+
 **7.**"Question on compartments too - client assumes the responsibility for processing - those on the call think that compartment should NOT span all linked content, sometimes doing it, and other times not would be unpredictable (including over federated servers)"
+
+
 
 **8.**"Is this paper intended to really be covering the EMPI usage - and at present covering the impacts of merge/link"
 
-
+Yes, it is intended for the EMPI usage. 
 
     
