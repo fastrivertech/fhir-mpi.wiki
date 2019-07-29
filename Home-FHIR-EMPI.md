@@ -15,11 +15,9 @@ A general EMPI provider will generate a list of potential duplicates in the EMPI
 
 **4.**"Merge operation says it does 2 types of unmerging, need to provide additional examples to ease understanding this operation, as wasn't sure if this was describing the system A merging 2 patient resources, and then the impact on system B and the EMPI also."
 
-There are two different levels of merge operations in an EMPI system, merge two source resources or merge two golden resources: 
-                     1) Two source resources from the same source domain are identified the same. 
-                        Merging takes one source resource to merge to a target resource, ends with one survived resource, and the merged resource is not visible.   
-                     2) Two golden resources from the EMPI domain are identified the same. 
-                        Merging takes one source golden resource to target golden resource, ends with one survived golden resource and the merged resource is not visible. The underlying EMPI provider manages how to merge two golden records. 
+There are two different levels of merge operations in an EMPI system, merge two source resources or merge two golden resources: <br>
+   **1)** Two source resources from the same source domain are identified the same, merging takes one source resource to merge to a target resource, ends with one survived resource, and the merged resource is not visible.   
+   **2)** Two golden resources from the EMPI domain are identified the same, merging takes one source golden resource to target golden resource, ends with one survived golden resource and the merged resource is not visible. The underlying EMPI provider manages how to merge two golden records. 
   
 **5.**"Unlink, a good start, but much more detail to go in"
 
