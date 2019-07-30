@@ -4,6 +4,7 @@
 **Prerequisite**
 Your FHIR system is configured to process these two domains:
 1. FHIR Patient Source Domain A
+
 {  
    "use":"official",
    "type":{  
