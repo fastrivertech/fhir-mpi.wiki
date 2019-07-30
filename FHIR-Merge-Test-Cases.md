@@ -1,7 +1,7 @@
 
-**FHIR Merge Patient Resource Test Case**
+# FHIR Merge Patient Resource Test Case
 
-**Prerequisite**
+## Prerequisite
 Your FHIR system is configured to process these two domains:
 1. FHIR Patient Source Domain A
 ```json
@@ -67,7 +67,7 @@ Your FHIR system has the following EMPI master domain depending on the underlyin
 }
 ```
 
-**Description**
+## Description
 
 The test is to check if your FHIR system can perform $merge operation to merge two existing patient resources from the same assigner (the same source system/the same domain). Refer to IHE PIX Manager Merge test case.
 
@@ -75,11 +75,11 @@ The patient WASHINGTON MARY registers in the Patient Source A with Id 1000000001
 
 How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is determined by the configurable update policy of the underlying EMPI provider. 
 
-**Test Steps** <br>
+## Test Steps
 **Step 1:** Create WASHINGTON MARY patient resource in the Patient Source A domain <br>
 **Step 2:** Create LINCOLN MARY patient resource in the Patient Source A domain <br>
 **Step 3:** Merge WASHINGTON MARY patient resource to LINCOLN MARY patient resource <br>
 **Step 4:** Query WASHINGTON MARY patient resource to return LINCOLN MARY patient resource <br>
 
-**Test Request and Respone Messages** <br>
+## Test Request and Response Messages
 
