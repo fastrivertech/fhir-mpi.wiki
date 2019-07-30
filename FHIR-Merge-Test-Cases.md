@@ -2,7 +2,7 @@
 # FHIR Merge Patient Resource Test Case
 
 ## Prerequisite
-Your FHIR system is configured to process these two domains:
+Your FHIR system is configured to process these two domains: <br>
 **1. Hospital A**
 ```json
 {  
