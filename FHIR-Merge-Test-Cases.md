@@ -49,17 +49,19 @@ Your FHIR system has the following EMPI master domain depending on the underlyin
 
 ## Description
 
-The test is to check if your FHIR system can perform $merge operation to merge two existing patient resources from the same assigner (the same source system/the same domain). Refer to IHE PIX Manager Merge test case.
+The test is to check if your FHIR system can perform $merge operation to merge two existing patient resources when two patient resources are found to identify the same patient from a specific patient identification source domain (or the same patient identification source system or the same patient identification assigner). In other words, one 'incorrect source patient identifier" is identified and needs to be merged into one "correct target patient identifier". The target patient demographic information will be updated based on the source patient demographic information and the configurable update policy of the underlying EMPI. A merge is done at the patient identification level. The merged patient identifier shall no longer be referenced and querying the merged patient identifier returns the survived patient identifier after the merge.
+ 
+Refer to IHE PIX Manager Merge test case.
 
-The patient WASHINGTON MARY registers in the Hospital A with Id 1000000001 Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but same DOB and other demographics, the patient LINCOLN MARY registers as a different patient in the Hospital A with Id 1000000002. WASHINGTON MARY and LINCOLN MARY is actually the same patient. An operator realizes that WASHINGTON MARY and LINCOLN MARY in the Patient Source A domain refer to the same patient and sends $merge request to them.  In result, WASHINGTON MARY resource is merged to LINCOLN MARY resource, LINCOLN MARY resource is remaining. The operator queries WASHINGTON MARY to return LINCOLN MARY.     
+The patient WASHINGTON MARY registers in the Hospital A with Id 1000000001. Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but same DOB and other demographics remain unchanged, the patient LINCOLN MARY registers as a new patient in the Hospital A with Id 1000000002. WASHINGTON MARY and LINCOLN MARY is actually the same patient. An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same patient and performs $merge operation to merge these two patient resources.  In result, WASHINGTON MARY patient resource is merged to LINCOLN MARY patient resource, and LINCOLN MARY patient resource remains. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY to return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002.      
 
-How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is determined by the configurable update policy of the underlying EMPI provider. 
+How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is determined by the configurable update policy of the underlying EMPI such as the most recently modified policy. 
 
 ## Test Steps
-**Step 1:** Create WASHINGTON MARY patient resource in the Hospital A <br>
-**Step 2:** Create LINCOLN MARY patient resource in the Hospital A <br>
-**Step 3:** Merge WASHINGTON MARY patient resource to LINCOLN MARY patient resource <br>
-**Step 4:** Query WASHINGTON MARY patient resource to return LINCOLN MARY patient resource <br>
+**Step 1:** Create WASHINGTON MARY patient resource in Hospital A domain with Id 1000000001 <br>
+**Step 2:** Create LINCOLN MARY patient resource in the Hospital A domain with Id 1000000002 <br>
+**Step 3:** Merge the patient resource with Id 1000000001 into the patient resource with Id 1000000002  <br>
+**Step 4:** Query the merged patient resource with Id 1000000001  to return the surviving patient resource with Id 1000000002 <br>
 
 ## Test Request and Response Messages
 TBD <br>
@@ -69,9 +71,9 @@ TBD <br>
 Execute FHIR Merge Patient Resource test Case
 
 ## Description
-The test is to check if your FHIR system can perform $unmerge operation to unmerges two patient identifiers that are involved in the most recent merge operation and rolls back the merging transaction.
+The test is to check if your FHIR system can perform $unmerge operation to unmerges two patient identifiers that are involved in the most recent $merge operation and rolls back the merging transaction.
 
-In the result of FHIR Merge Patient Resource test Case, WASHINGTON MARY resource is merged to LINCOLN MARY resource, LINCOLN MARY resource is remaining. The operator queries WASHINGTON MARY to return LINCOLN MARY.  An operator unmerges LINCOLN MARY, WASHINGTON MARY and LINCOLN MAR roll back to the original state. The operator queries WASHINGTON MARY to return WASHINGTON MARY.    
+In the result of the above merge, WASHINGTON MARY patient resource is merged to LINCOLN MARY patient resource, and LINCOLN MARY patient resource remains. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY to return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002. An operator unmerges the patient identifier 1000000002 to roll back the previous merge transaction. The update made on the patient resource LINCOLN MARY with its patient identifier 1000000002 has rolled back, the merged patient resource WASHINGTON MARY with its patient identifier 1000000001 turns back active. The operator queries the patient identifier 1000000001 to return WASHINGTON MARY patient resource.     
 
 ## Test Steps
 **Step 1:** Umerge LINCOLN MARY patient resource <br>
