@@ -69,13 +69,17 @@ Your FHIR system has the following EMPI master domain depending on the underlyin
 
 **Description**
 
-The test is to check if your FHIR system can perform $merge operation to merge two existing patient resources from the same assigner (the same source system/the same domain). 
+The test is to check if your FHIR system can perform $merge operation to merge two existing patient resources from the same assigner (the same source system/the same domain). Refer to IHE PIX Manager Merge test case.
 
 The patient WASHINGTON MARY registers in the Patient Source A with Id 1000000001 Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes here address, the patient LINCOLN MARY registers as a different patient in the Patient Source A with Id 1000000002. WASHINGTON MARY and LINCOLN MARY is actually the same patient. An operator realizes that WASHINGTON MARY and LINCOLN MARY in the Patient Source A domain refer to the same patient and sends $merge request to them.  In result, WASHINGTON MARY resource is merged to LINCOLN MARY resource, LINCOLN MARY resource is remaining. The operator queries WASHINGTON MARY to return LINCOLN MARY.     
 
 How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is determined by the configurable update policy of the underlying EMPI provider. 
 
 **Test Steps**
+Step 1: create 
+Step 2: 
+Step 3:
+Step 4:
 
 
 
