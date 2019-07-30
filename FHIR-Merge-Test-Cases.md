@@ -63,3 +63,19 @@ How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is det
 
 ## Test Request and Response Messages
 
+
+# FHIR UnMerge Patient Resource Test Case
+## Prerequisite
+Execute FHIR Merge Patient Resource test Case
+
+## Description
+The test is to check if your FHIR system can perform $unmerge operation to unmerges two patient identifiers that are involved in the most recent merge operation and rolls back the merging transaction.
+
+In the result of FHIR Merge Patient Resource test Case, WASHINGTON MARY resource is merged to LINCOLN MARY resource, LINCOLN MARY resource is remaining. The operator queries WASHINGTON MARY to return LINCOLN MARY.  An operator unmerges LINCOLN MARY, WASHINGTON MARY and LINCOLN MAR roll back to the original state. The operator queries WASHINGTON MARY to return WASHINGTON MARY.    
+
+## Test Steps
+**Step 1:** Umerge LINCOLN MARY patient resource <br>
+**Step 2:** Query WASHINGTON MARY patient resource to return WASHINGTON MARY patient resource <br>
+
+## Test Request and Response Messages
+
