@@ -1,8 +1,8 @@
 
 # FHIR Merge Patient Resource Test Case
 
-## Prerequisite
-Your FHIR system is configured to process these two domains: <br>
+## Pre-Condition
+Your FHIR system is configured to handle the following two patient identification domains: <br>
 **1. Hospital A**
 ```json
 {  
@@ -25,35 +25,34 @@ Your FHIR system is configured to process these two domains: <br>
 }
 ```
 **2. EMPI Master Domain** <br>
-Your FHIR system has the following EMPI master domain depending on the underlying EMPI provider:
+The EMPI master domain is to assign a global unique patient identifier by the underlying EMPI for a golden patient resource:
 ```json
 {  
    "use":"official",
    "type":{  
       "coding":[  
          {  
-            "system":"http://www.patient-master.com/empi",
+            "system":"http://www.master-domain.com/empi",
             "code":"EMPI",
-            "display":"EMPI Patient Master Domain"
+            "display":"EMPI Master Domain"
          }
       ],
-      "text":"EMPI Patient Master Domain"
+      "text":"EMPI Master Domain"
    },
    "system":"urn:oid:1.3.6.1.4.1.21367.2010.1.1",
    "value":"XXXXXXXXXX",
    "assigner":{  
-      "display":"EMPI Patient Master Domain"
+      "display":"EMPI Master Domain"
    }
 }
 ```
-
 ## Description
 
-The test is to check if your FHIR system can perform $merge operation to merge two existing patient resources when two patient resources are found to identify the same patient from a specific patient identification source domain (or the same patient identification source system or the same patient identification assigner). In other words, one 'incorrect source patient identifier" is identified and needs to be merged into one "correct target patient identifier". The target patient demographic information will be updated based on the source patient demographic information and the configurable update policy of the underlying EMPI. A merge is done at the patient identification level. The merged patient identifier shall no longer be referenced and querying the merged patient identifier returns the survived patient identifier after the merge.
+The goal is to check if your FHIR system can perform $merge operation to merge two existing patient resources when two patient resources are found to identify the same patient from a specific patient identification source domain (or the same patient identification source system or the same patient identification assigner). In other words, one 'incorrect source patient identifier" is identified and needs to be merged into one "correct target patient identifier". The target patient demographic information will be updated based on the source patient demographic information and the configurable update policy of the underlying EMPI. A merge is done at the patient identification level. The merged patient identifier shall no longer be referenced and querying the merged patient identifier returns the survived patient resource with the survived patient identifier after the merge.
  
 Refer to IHE PIX Manager Merge test case.
 
-The patient WASHINGTON MARY registers in the Hospital A with Id 1000000001. Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but same DOB and other demographics remain unchanged, the patient LINCOLN MARY registers as a new patient in the Hospital A with Id 1000000002. WASHINGTON MARY and LINCOLN MARY is actually the same patient. An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same patient and performs $merge operation to merge these two patient resources.  In result, WASHINGTON MARY patient resource is merged to LINCOLN MARY patient resource, and LINCOLN MARY patient resource remains. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY to return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002.      
+The patient WASHINGTON MARY registers in the Hospital A with the Id 1000000001. Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but retains the same DOB and other demographics, the patient LINCOLN MARY registers as a new patient in the Hospital A with the Id 1000000002. WASHINGTON MARY and LINCOLN MARY is actually the same patient. An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same patient, and performs $merge operation to merge these two patient resources.  In result, the patient identifier 100000001 is merged, the patient identifier 100000002 is survived, WASHINGTON MARY patient information is merged to LINCOLN MARY patient resource. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY, the FHIR system shall return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002.      
 
 How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is determined by the configurable update policy of the underlying EMPI such as the most recently modified policy. 
 
