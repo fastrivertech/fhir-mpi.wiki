@@ -23,7 +23,9 @@ Your FHIR system is configured to process these two domains:
       "display":"FHIR Patient Source Domain A"
    }
 }
+
 2. FHIR Patient Source Domain B
+
 {  
    "use":"official",
    "type":{  
@@ -44,6 +46,7 @@ Your FHIR system is configured to process these two domains:
 }
 
 Your FHIR system has the following EMPI master domain depending on the underlying EMPI provider:
+
 {  
    "use":"official",
    "type":{  
@@ -62,6 +65,7 @@ Your FHIR system has the following EMPI master domain depending on the underlyin
       "display":"EMPI Patient Master Domain"
    }
 }
+
 
 **Description**
 
