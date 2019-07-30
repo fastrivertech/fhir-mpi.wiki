@@ -3,7 +3,7 @@
 
 ## Prerequisite
 Your FHIR system is configured to process these two domains:
-1. FHIR Patient Source Domain A
+### 1. FHIR Patient Source Domain A
 ```json
 {  
    "use":"official",
@@ -24,7 +24,7 @@ Your FHIR system is configured to process these two domains:
    }
 }
 ```
-2. FHIR Patient Source Domain B
+### 2. FHIR Patient Source Domain B
 ```json
 {  
    "use":"official",
