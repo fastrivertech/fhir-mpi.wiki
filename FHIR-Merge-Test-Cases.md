@@ -24,7 +24,7 @@ Your FHIR system is configured to process these two domains: <br>
    }
 }
 ```
-2. EMPI Master Domain
+**2. EMPI Master Domain** <br>
 Your FHIR system has the following EMPI master domain depending on the underlying EMPI provider:
 ```json
 {  
