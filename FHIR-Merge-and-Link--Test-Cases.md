@@ -75,9 +75,11 @@ The patient WASHINGTON MARY registers in the Patient Source A with Id 1000000001
 
 How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is determined by the configurable update policy of the underlying EMPI provider. 
 
-**Test Steps**
+**Test Steps** <br>
 **Step 1:** Create WASHINGTON MARY patient resource in the Patient Source A domain <br>
 **Step 2:** Create LINCOLN MARY patient resource in the Patient Source A domain <br>
 **Step 3:** Merge WASHINGTON MARY patient resource to LINCOLN MARY patient resource <br>
 **Step 4:** Query WASHINGTON MARY patient resource to return LINCOLN MARY patient resource <br>
+
+**Test Request and Respone Messages** <br>
 
