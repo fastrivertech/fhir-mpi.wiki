@@ -76,8 +76,8 @@ The test is to check if your FHIR system can perform $unmerge operation to unmer
 In the result of the above merge, WASHINGTON MARY patient resource is merged to LINCOLN MARY patient resource, and LINCOLN MARY patient resource remains. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY to return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002. An operator unmerges the patient identifier 1000000002 to roll back the previous merge transaction. The update made on the patient resource LINCOLN MARY with its patient identifier 1000000002 has rolled back, the merged patient resource WASHINGTON MARY with its patient identifier 1000000001 turns back active. The operator queries the patient identifier 1000000001 to return WASHINGTON MARY patient resource.     
 
 ## Test Steps
-**Step 1:** Umerge LINCOLN MARY patient resource <br>
-**Step 2:** Query WASHINGTON MARY patient resource to return WASHINGTON MARY patient resource <br>
+**Step 1:** Umerge the patient identifier 1000000002 <br>
+**Step 2:** Query the patient identifier 1000000001 to return WASHINGTON MARY patient resource <br>
 
 ## Test Request and Response Messages
 TBD <br>
