@@ -50,6 +50,8 @@ The goal is to check if your FHIR system can perform $merge operation to merge t
 
 In other words, A patient resource was incorrectly created under two different patient identifiers, one 'incorrect source patient identifier" is identified and needs to be merged into one "correct target patient identifier". The target patient demographics will be modified based on the source patient demographics and the configurable update policy of the underlying EMPI. A merge is done at the patient identification level. The merged patient identifier shall no longer be referenced and querying the merged patient identifier returns the survived patient resource with the survived patient identifier after the merge. The de-referenced patient resource is not required to be deleted physically. 
 
+How to update the surviving patient resource with the subsumed patient resource is determined by the configurable update policy of the underlying EMPI such as the most recently modified policy. A patient resource could be identified with multiple identifiers. How to handle multiple identifiers during merge is also determined by the configurable update policy of the underlying EMPI such as the most recently modified policy.      
+
 The FHIR system shall detect the following conditions and take no action for these conditions and response with the designed status: 
 * The subsumed patient identifier is not recognized. 
 * The surviving patient identifier is not recognized.
@@ -64,8 +66,6 @@ Refer to IHE PIX Manager Merge test case.
 The patient WASHINGTON MARY registers in the Hospital A with the Id 1000000001. Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but retains the same DOB and other demographics, the patient LINCOLN MARY registers as a new patient in the Hospital A with the Id 1000000002. WASHINGTON MARY and LINCOLN MARY is actually the same patient. 
 
 An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same patient, and performs $merge operation to merge these two patient resources.  In result, the patient identifier 100000001 is subsumed, the patient identifier 100000002 is survived, WASHINGTON MARY patient information is merged to LINCOLN MARY patient resource. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY, the FHIR system shall return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002.      
-
-How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is determined by the configurable update policy of the underlying EMPI such as the most recently modified policy. 
 
 ## Test Steps
 **Step 1:** Create WASHINGTON MARY patient resource in Hospital A domain with Id 1000000001 <br>
