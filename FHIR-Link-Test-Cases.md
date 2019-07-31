@@ -1,5 +1,7 @@
 
-# FHIR Link Patient Resource Test Case
+## FHIR Link Patient Resource Test Case
+***
+
 
 ## Prerequisite
 Your FHIR system is configured to process these three domains:
