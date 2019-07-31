@@ -1,6 +1,3 @@
-
-# FHIR Merge Patient Resource Test Case
-
 ## Pre-Condition
 Your FHIR system is configured to handle the following two patient identification domains: <br>
 **1. Hospital A**
