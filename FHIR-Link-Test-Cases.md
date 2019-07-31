@@ -83,29 +83,37 @@ The FHIR system shall detect the following conditions and take no action for the
 * The target patient identifier is not recognized.
 * The source patient identifier and the target patient identifier has been linked.
 
-The patient JOHN SMITH registers in the Hospital A with the Id 1000000002, and the patient JOHN SMITH registers in the Hospital B with Id 2000000002 and different address. An operator realizes that JOHN SMITH from Hospital A and JOHN SMITH from Hospital B refer to the same patient. 
+The patient JOHN SMITH registers in the Hospital A with the Id 1000000002, and the patient JOHN SMITH registers in the Hospital B with Id 2000000002 and different address. An operator realizes that JOHN SMITH from Hospital A and JOHN SMITH from Hospital B refer to the same patient, and performs $link operation to link the patient identifier 1000000002 in Hospital A to the patient identifier 2000000002 in Hospital B.  In result, the operator queries the patient identifier 1000000002 or the patient identifier 2000000002, the FHIR system shall return both patient patient resources with the patient identifier 1000000002 and the patient identifier 2000000002.
 
 ## Test Steps
-**Step 1:** Create WASHINGTON MARY patient resource in the Hospital A <br>
-**Step 2:** Create WASHINGTON MARY patient resource in the Hospital B <br>
-**Step 3:** Link WASHINGTON MARY from Hospital A to  WASHINGTON MARY from Hospital B <br>
-**Step 4:** Query WASHINGTON MARY from Hospital A to return both patient resources <br>
+**Step 1:** Create JOHN SMITH patient resource with the Id 1000000002 in Hospital A <br>
+**Step 2:** Create JOHN SMITH patient resource with the Id 2000000002 in Hospital B <br>
+**Step 3:** Link the patient identifier 1000000002 in Hospital A to the patient identifier 2000000002 in Hospital B <br>
+**Step 4:** Query the patient identifier 1000000002 or the patient identifier 2000000002 to return both patient resources <br>
 
 ## Test Request and Response Messages
 TBD <br>
 
-# FHIR Unlink Patient Resource Test Case
-## Prerequisite
-Execute FHIR Link Patient Resource test Case
+## FHIR Unlink Patient Resource Test Case
+***
+
+## Pre-Condition
+Execute FHIR Link Patient Resource Test Case
 
 ## Description
-The test is to check if your FHIR system can perform $unlink operation to unlink two patient identifiers that are involved in the most recent $link operation and rolls back the linking transaction.
+The goal is to check if your FHIR system can perform $unlink operation to unlink two patient identifiers that are involved in the most recent $link operation and rolls back the linking transaction.
 
-In the result of FHIR Link Patient Resource test Case, WASHINGTON MARY resource from Hospital A is linked with WASHINGTON MARY resource from Hospital B. The operator queries  WASHINGTON MARY resource from Hospital A to both patient resources. 
+In the result of the above $link operation, JOHN SMITH patient resource in Hospital A is linked with JOHN SMITH patient resource in Hospital B. An operator unlinks the patient identifier 1000000002 from the patient identifier 2000000002. Consequently, the operator queries the patient identifier 1000000002 and returns only the patient resource with the patient identifier 1000000002, and queries the patient identifier 2000000002 and returns only the patient resource with the patient identifier 2000000002.
+
+The FHIR system shall detect the following conditions and take no action for these conditions and response with the designed status:
+* The source patient identifier is not recognized.
+* The target patient identifier is not recognized.
+* The source patient identifier and the target patient identifier has been unlinked.
 
 ## Test Steps
-**Step 1:** Unlink LINCOLN MARY patient resource <br>
-**Step 2:** Query WASHINGTON MARY patient resource to return WASHINGTON MARY patient resource <br>
+**Step 1:** Unlink the patient identifier 1000000002 from the patient identifier 2000000002 <br>
+**Step 2:** Query the patient identifier 1000000002 and returns only the patient resource with the patient identifier 1000000002 <br>
+**Step 3:** Query the patient identifier 2000000002 and returns only the patient resource with the patient identifier 2000000002 <br>
 
 ## Test Request and Response Messages
 TBD <br>
