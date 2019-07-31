@@ -74,6 +74,8 @@ The EMPI master domain is to assign a global unique patient identifier by the un
 
 The goal is to check if your FHIR system can perform $link operation to link two existing patient resources when two patient resources are found to refer to the same patient from two different patient identification source domains (or the same patient identification source systems or the same patient identification assigners).
 
+According to FHIR specification (https://www.hl7.org/fhir/patient.html), there are three scenarios of linking patients: duplicate patient records, distributed patient records, and patient record in a Patient index. The third scenario is a master record or golden record. When a Patient resource is linked/merged, the Patient.Link property is used to indicate that multiple resource instances are referring to the same underlying individual. 
+
 Linking two patient identifiers does not need actual merging of two patient resources. After the link, the involved two patient resources shall remain distinct. For example, Hospital A and Hospital B would retain their own patient resource for the same patient, but two patient identifiers are linked together for the cross-reference. 
 
 Linking two patient identifiers would generate a golden patient resource in the system based on the underlying EMPI.   
