@@ -57,7 +57,7 @@ The FHIR system shall detect the following conditions and take no action for the
 * The subsumed patient identifier has already been subsumed. 
 * The surviving patient identifier has already been subsumed. 
 
-Merging two patient resources could impact other systems, and this is not covered in the current scope.  
+Merging two patient resources could affect the processing of other systems, and the discussion of the impact is not covered in the current scope.  
  
 Refer to IHE PIX Manager Merge test case.
 
