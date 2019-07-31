@@ -47,7 +47,7 @@ Your FHIR system is configured to handle the following three domains: <br>
    }
 }
 ```
-**3. EMPI Master Domain**
+**3. EMPI Master Domain** <br>
 The EMPI master domain is to assign a global unique patient identifier by the underlying EMPI for a golden patient resource:
 ```json
 {  
@@ -72,9 +72,18 @@ The EMPI master domain is to assign a global unique patient identifier by the un
 
 ## Description
 
-The goal is to check if your FHIR system can perform $link operation to merge two existing patient resources from two different assigners (two different source systems/two different domains). 
+The goal is to check if your FHIR system can perform $link operation to link two existing patient resources when two patient resources are found to refer to the same patient from two different patient identification source domains (or the same patient identification source systems or the same patient identification assigners).
 
-The patient WASHINGTON MARY registers in the Hospital A with Id 1000000001, and the patient WASHINGTON MARY registers in the Hospital B with Id 2000000001 and different address. An operator realizes that WASHINGTON MARY from Hospital A and WASHINGTON MARY from Hospital B refer to the same patient. Two patient resources are using different addresses.
+Linking two patient identifiers does not need actual merging of two patient resources. After the link, the involved two patient resources shall remain distinct. For example, Hospital A and Hospital B would retain their own patient resource for the same patient, but two patient identifiers are linked together for the cross-reference. 
+
+Linking two patient identifiers would generate a golden patient resource in the system based on the underlying EMPI.   
+
+The FHIR system shall detect the following conditions and take no action for these conditions and response with the designed status:
+* The source patient identifier is not recognized.
+* The target patient identifier is not recognized.
+* The source patient identifier and the target patient identifier has been linked.
+
+The patient JOHN SMITH registers in the Hospital A with the Id 1000000002, and the patient JOHN SMITH registers in the Hospital B with Id 2000000002 and different address. An operator realizes that JOHN SMITH from Hospital A and JOHN SMITH from Hospital B refer to the same patient. 
 
 ## Test Steps
 **Step 1:** Create WASHINGTON MARY patient resource in the Hospital A <br>
