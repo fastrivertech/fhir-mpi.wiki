@@ -77,7 +77,7 @@ How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is det
 TBD <br>
 
 ## FHIR UnMerge Patient Resource Test Case
-## Prerequisite
+## Pre-Condition
 Execute FHIR Merge Patient Resource Test Case
 
 ## Description
