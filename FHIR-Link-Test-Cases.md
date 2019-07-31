@@ -3,8 +3,8 @@
 ***
 
 
-## Prerequisite
-Your FHIR system is configured to process these three domains:
+## Pre-Condition
+Your FHIR system is configured to handle the following three domains: <br>
 **1. Hospital A**
 ```json
 {  
