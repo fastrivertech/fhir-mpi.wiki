@@ -1,3 +1,4 @@
+## FHIR Merge Patient Resource Test Case
 ## Pre-Condition
 Your FHIR system is configured to handle the following two patient identification domains: <br>
 **1. Hospital A**
@@ -75,9 +76,9 @@ How to update LINCOLN MARY resource with merging WASHINGTON MARY resource is det
 ## Test Request and Response Messages
 TBD <br>
 
-# FHIR UnMerge Patient Resource Test Case
+## FHIR UnMerge Patient Resource Test Case
 ## Prerequisite
-Execute FHIR Merge Patient Resource test Case
+Execute FHIR Merge Patient Resource Test Case
 
 ## Description
 The test is to check if your FHIR system can perform $unmerge operation to unmerges two patient identifiers that are involved in the most recent $merge operation and rolls back the merging transaction.
