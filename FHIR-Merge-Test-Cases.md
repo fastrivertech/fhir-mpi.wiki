@@ -1,4 +1,6 @@
 ## FHIR Merge Patient Resource Test Case
+***
+
 ## Pre-Condition
 Your FHIR system is configured to handle the following two patient identification domains: <br>
 **1. Hospital A**
@@ -77,6 +79,8 @@ An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same pat
 TBD <br>
 
 ## FHIR UnMerge Patient Resource Test Case
+***
+
 ## Pre-Condition
 Execute FHIR Merge Patient Resource Test Case
 
