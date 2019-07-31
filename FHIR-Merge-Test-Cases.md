@@ -81,9 +81,14 @@ TBD <br>
 Execute FHIR Merge Patient Resource Test Case
 
 ## Description
-The test is to check if your FHIR system can perform $unmerge operation to unmerges two patient identifiers that are involved in the most recent $merge operation and rolls back the merging transaction.
+The goal is to check if your FHIR system can perform $unmerge operation to unmerge two patient identifiers that are involved in the most recent $merge operation and rolls back the merging transaction.
 
-In the result of the above merge, WASHINGTON MARY patient resource is merged to LINCOLN MARY patient resource, and LINCOLN MARY patient resource remains. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY to return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002. An operator unmerges the patient identifier 1000000002 to roll back the previous merge transaction. The update made on the patient resource LINCOLN MARY with its patient identifier 1000000002 has rolled back, the merged patient resource WASHINGTON MARY with its patient identifier 1000000001 turns back active. The operator queries the patient identifier 1000000001 to return WASHINGTON MARY patient resource.     
+The FHIR system shall detect the following conditions and take no action for these conditions and response with the designed status: 
+* The patient identifier is not recognized.
+* The patient identifier is not the surviving identifier. 
+* The patient identifier has already been unmerged.
+ 
+In the result of the above $merge operation, WASHINGTON MARY patient resource is merged to LINCOLN MARY patient resource, and LINCOLN MARY patient resource remains. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY to return the surviving patient resource of LINCOLN MARY with its patient identifier 1000000002. An operator unmerges the patient identifier 1000000002 to roll back the previous merging transaction. The update made on the patient resource LINCOLN MARY with its patient identifier 1000000002 has rolled back, the subsumed patient resource WASHINGTON MARY with its patient identifier 1000000001 turns back active. The operator queries the patient identifier 1000000001 to return WASHINGTON MARY patient resource.     
 
 ## Test Steps
 **Step 1:** Umerge the patient identifier 1000000002 <br>
