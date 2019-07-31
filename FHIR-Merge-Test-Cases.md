@@ -63,9 +63,9 @@ Merging two patient resources could affect the processing of other systems, and 
  
 Refer to IHE PIX Manager Merge test case.
 
-The patient WASHINGTON MARY registers in the Hospital A with the Id 1000000001. Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but retains the same DOB and other demographics, the patient LINCOLN MARY registers as a new patient in the Hospital A with the Id 1000000002. WASHINGTON MARY and LINCOLN MARY is actually the same patient. 
+The patient WASHINGTON MARY registers in the Hospital A with the Id 1000000001. Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but retains the same DOB and other demographics, the patient LINCOLN MARY registers as a new patient in the Hospital A with the Id 1000000002. WASHINGTON MARY and LINCOLN MARY is the same patient. 
 
-An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same patient, and performs $merge operation to merge these two patient resources.  In result, the patient identifier 100000001 is subsumed, the patient identifier 100000002 is survived, WASHINGTON MARY patient information is merged to LINCOLN MARY patient resource. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY, the FHIR system shall return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002.      
+An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same patient, and performs $merge operation to merge these two patient resources.  In result, the patient identifier 100000001 is subsumed, the patient identifier 100000002 is survived, WASHINGTON MARY patient information is merged to LINCOLN MARY patient resource. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY; the FHIR system shall return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002.      
 
 ## Test Steps
 **Step 1:** Create WASHINGTON MARY patient resource in Hospital A domain with Id 1000000001 <br>
