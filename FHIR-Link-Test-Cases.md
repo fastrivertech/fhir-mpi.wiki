@@ -47,8 +47,8 @@ Your FHIR system is configured to handle the following three domains: <br>
    }
 }
 ```
-3. EMPI Master Domain
-Your FHIR system has the following EMPI master domain depending on the underlying EMPI provider:
+**3. EMPI Master Domain**
+The EMPI master domain is to assign a global unique patient identifier by the underlying EMPI for a golden patient resource:
 ```json
 {  
    "use":"official",
@@ -72,7 +72,7 @@ Your FHIR system has the following EMPI master domain depending on the underlyin
 
 ## Description
 
-The test is to check if your FHIR system can perform $link operation to merge two existing patient resources from two different assigners (two different source systems/two different domains). 
+The goal is to check if your FHIR system can perform $link operation to merge two existing patient resources from two different assigners (two different source systems/two different domains). 
 
 The patient WASHINGTON MARY registers in the Hospital A with Id 1000000001, and the patient WASHINGTON MARY registers in the Hospital B with Id 2000000001 and different address. An operator realizes that WASHINGTON MARY from Hospital A and WASHINGTON MARY from Hospital B refer to the same patient. Two patient resources are using different addresses.
 
