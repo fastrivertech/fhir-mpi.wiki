@@ -89,7 +89,7 @@ The patient JOHN SMITH registers in the Hospital A with the Id 1000000002, and t
 
 ## Test Steps
 **Step 1:** Create JOHN SMITH patient resource with the Id 1000000002 in Hospital A <br>
-**Step 2:** Create JOHN SMITH patient resource with the Id 2000000002 in Hospital B <br>
+**Step 2:** Create JOHN SMITH patient resource with the Id 2000000002 and different address in Hospital B <br>
 **Step 3:** Link the patient identifier 1000000002 in Hospital A to the patient identifier 2000000002 in Hospital B <br>
 **Step 4:** Query the patient identifier 1000000002 or the patient identifier 2000000002 to return both patient resources <br>
 
