@@ -85,6 +85,8 @@ The FHIR system shall detect the following conditions and take no action for the
 * The target patient identifier is not recognized.
 * The source patient identifier and the target patient identifier has been linked.
 
+There are two types of scenarios of link: 1) manual link. 2) automatic link. The EMPI automatically handles the automatic link based on the configured match policy of the EMPI.   The automatic link complete through “CRUD” operations.  The EMPI does not always solve the cases of link automatically; the link operation is used to resolve these cases. The case we test is a manual link.
+
 The patient JOHN SMITH registers in the Hospital A with the Id 1000000002, and the patient JOHN SMITH registers in the Hospital B with Id 2000000002 and different address. Internally, two different master resources (golden records) are created for the patient 1000000002 and the patient 2000000002. An operator realizes that JOHN SMITH from Hospital A and JOHN SMITH from Hospital B refer to the same patient, and performs $link operation to link the patient identifier 1000000002 in Hospital A to the patient identifier 2000000002 in Hospital B. Internally, two different master resources are "merged",  the patient 1000000002 and the patient 2000000002 are linked. In result, the operator queries the patient identifier 1000000002 or the patient identifier 2000000002, the FHIR system shall return both patient resources with the patient identifier 1000000002 and the patient identifier 2000000002.
 
 ## Test Steps
