@@ -26,3 +26,55 @@ The server returns 200 OK HTTP status code with a patient resource with a link t
 
 GET [base]/Patient/[merged Id] <br>
 The server returns 200 Found HTTP status code with a patient resource stating active=false + link to [surviving Id] (refer to 3 options of DevDays). The server returns 404 Not Found HTTP status code if the id is not found. <br>
+
+Patient 1<br>
+```json
+{  
+   "resourceType":"Patient",
+   "id":"01",
+   "identifier":[  
+      {  
+         "use":"official",
+         "type":{  
+            "coding":[  
+               {  
+                  "system":"http://www.hospital-a/localid",
+                  "code":"MRN"
+               }
+            ]
+         },
+         "system":"http://www.hospital-a/localid",
+         "value":"1000000001",
+         "assigner":{  
+            "display":"Hospital A"
+         }
+      }   
+   ],
+   "active":true,
+   "name":[  
+      {  
+         "use":"official",
+         "family": "WASHINTON",
+         "given": "MARY"
+      }	  
+   ],
+   "gender":"female",
+   "birthDate":"1954-07-04",
+   "address":[  
+      {  
+         "use":"home",
+         "line":[  
+            "456 Main St"
+         ],
+         "city":"West Newbury",
+         "state":"Massachusetts",
+         "postalCode":"01985"
+      }
+   ]
+}
+```
+Patient 2<br>
+
+Patient 2 after merged<br>
+
+
