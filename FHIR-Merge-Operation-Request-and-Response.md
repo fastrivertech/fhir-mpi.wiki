@@ -74,6 +74,49 @@ Patient 1<br>
 }
 ```
 Patient 2<br>
+{  
+   "resourceType":"Patient",
+   "id":"02",
+   "identifier":[  
+      {  
+         "use":"official",
+         "type":{  
+            "coding":[  
+               {  
+                  "system":"http://www.hospital-a/localid",
+                  "code":"MRN"
+               }
+            ]
+         },
+         "system":"http://www.hospital-a/localid",
+         "value":"1000000002",
+         "assigner":{  
+            "display":"Hospital A"
+         }
+      }   
+   ],
+   "active":true,
+   "name":[  
+      {  
+         "use":"official",
+         "family": "LINCOLIN",
+         "given": "MARY"
+      }	  
+   ],
+   "gender":"female",
+   "birthDate":"1954-07-04",
+   "address":[  
+      {  
+         "use":"home",
+         "line":[  
+            "986 Schulist Pathway"
+         ],
+         "city":"Lawrence",
+         "state":"Massachusetts",
+         "postalCode":"01840"
+      }
+   ]
+}
 
 Patient 2 after merged<br>
 
