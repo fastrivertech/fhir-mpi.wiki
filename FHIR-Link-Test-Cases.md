@@ -95,7 +95,7 @@ Internally, each of the patient 1000000002 and the patient 2000000002 associates
 **Step 4:** Query the patient identifier 1000000002 or the patient identifier 2000000002 to return both patient resources <br>
 
 ## Test Request and Response Messages
-TBD <br>
+[[FHIR Link Operation Request and Response|FHIR Link Operation Request and Response]]
 
 ## FHIR Unlink Patient Resource Test Case
 ***
