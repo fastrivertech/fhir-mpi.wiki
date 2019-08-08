@@ -208,5 +208,80 @@ Patient 2 after merged<br>
 	  }
    ]   
 }
-
 ```
+Patient 1 after merged
+```json
+{  
+   "resourceType":"Patient",
+   "id":"01",
+   "meta":{  
+      "versionId":"1",
+      "lastUpdated":"2019-05-04T19:43:54.599Z"
+   },
+   "identifier":[  
+      {  
+         "use":"old",
+         "type":{  
+            "coding":[  
+               {  
+                  "system":"http://www.hospital-a/localid",
+                  "code":"MRN"
+               }
+            ]
+         },
+         "system":"http://www.hospital-a/localid",
+         "value":"1000000001",
+         "assigner":{  
+            "display":"Hospital A"
+         }
+      }   
+   ],
+   "active":false,
+   "name":[  
+      {  
+         "use":"old",
+         "family":"WASHINGTON",
+         "given":"MARY"
+      }	  
+   ],
+   "gender":"female",
+   "birthDate":"1954-07-04",
+   "address":[  
+      {  
+         "use":"old",
+         "line":[  
+            "456 Main St"
+         ],
+         "city":"West Newbury",
+         "state":"Massachusetts",
+         "postalCode":"01985"
+      }
+   ],
+   "link": [
+	  {
+		"other": {
+			"reference":"Patient/02",
+			"identifer": {  
+				 "use":"official",
+				 "type":{  
+					"coding":[  
+					   {  
+						  "system":"http://www.hospital-a/localid",
+						  "code":"MRN"
+					   }
+					]
+				 },
+				 "system":"http://www.hospital-a/localid",
+				 "value":"1000000002",
+				 "assigner":{  
+					"display":"Hospital A"
+				 }
+			}, 			
+			"display":"Mary LINCOLN"
+		},
+		"type": "refer"
+	  }
+   ]   
+}
+```
+
