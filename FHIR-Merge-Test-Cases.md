@@ -73,9 +73,9 @@ An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same pat
 **Step 3:** Create LINCOLN MARY patient resource with a different address in the Hospital A domain with Id 1000000002 <br>
 **Step 4:** Query LINCOLN MARY patient resource with Id 1000000002  to return the LINCOLN MARY patient resource with Id 1000000002 <br>
 **Step 5:** Merge the WASHINGTON MARY patient resource with Id 1000000001 into the LINCOLN MARY patient resource with Id 1000000002  <br>
-**Step 6:** Query the merged patient resource with Id 1000000001  to return the merged patient resource with Id 1000000001 stating active=false and a link to 1000000002<br> (need to discuss options to return)
-**Step 7:** Query the surviving patient resource with Id 1000000002  to return the surviving patient resource with Id 1000000002 <br>
-**Step 8:** Query a patient resource with not-existing Id 1000000003  to return 404 Not Found HTTP status code <br>
+**Step 6:** Query the merged patient resource with Id 1000000001 to return the merged patient resource with Id 1000000001 stating active=false and a link to 1000000002 (need to discuss options to return) <br>
+**Step 7:** Query the surviving patient resource with Id 1000000002 to return the surviving patient resource with Id 1000000002 <br>
+**Step 8:** Query a patient resource with not-existing Id 1000000003 to return 404 Not Found HTTP status code <br>
 
 ## Test Request and Response Messages
 TBD <br>
