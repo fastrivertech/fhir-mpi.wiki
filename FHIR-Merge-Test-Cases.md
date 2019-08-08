@@ -4,6 +4,7 @@
 ## Pre-Condition
 Your FHIR system is configured to handle the following two patient identification domains: <br>
 **1. Hospital A**
+Click to see <details>
 ```json
 {  
    "use":"official",
@@ -24,7 +25,9 @@ Your FHIR system is configured to handle the following two patient identificatio
    }
 }
 ```
+</details>
 **2. EMPI Master Domain** <br>
+Click to see <details>
 The EMPI master domain is to assign a global unique patient identifier by the underlying EMPI for a golden patient resource:
 ```json
 {  
@@ -46,6 +49,7 @@ The EMPI master domain is to assign a global unique patient identifier by the un
    }
 }
 ```
+</details>
 ## Description
 
 The goal is to check if your FHIR system can perform $merge operation to merge two existing patient resources when two patient resources are found to refer to the same patient from a specific patient identification source domain (or the same patient identification source system or the same patient identification assigner). 
@@ -78,8 +82,9 @@ An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same pat
 **Step 8:** Query a patient resource with not-existing Id 1000000003 to return 404 Not Found HTTP status code <br>
 
 ## Test Request and Response Messages
-<details>
+Click to see <details>
 TBD <br>
+</details>
 
 ## FHIR UnMerge Patient Resource Test Case
 ***
