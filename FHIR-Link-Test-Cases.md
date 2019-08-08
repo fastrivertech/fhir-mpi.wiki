@@ -77,7 +77,7 @@ According to FHIR specification (https://www.hl7.org/fhir/patient.html), there a
 
 Linking two patient identifiers does not need actual merging of two patient resources. After the link, the involved two patient resources shall remain distinct. For example, Hospital A and Hospital B would retain their own patient resource for the same patient, but two patient identifiers are linked together for the cross-reference. Linking two patient identifiers would generate a golden patient resource in the system based on the underlying EMPI.   
 
-There are two types of scenarios of link: 1) manual link. 2) automatic link. The underlying EMPI automatically handles the automatic link based on the configured match policy when a match is found. The automatic link is done through “CRUD” operations. The EMPI does not always solve the cases of link automatically; the link operation is used to resolve these cases. The case we test is a manual link.
+There are two types of scenarios of link: 1) manual link. 2) automatic link. The underlying EMPI automatically handles the automatic link based on the configured match policy when a match is found. The automatic link is done through “CRUD” operations. The EMPI does not always solve the cases of link automatically; the link operation is used to resolve these cases. The case we test is a manual link. Do we want to test an auto-link?
 
 The FHIR system shall detect the following conditions and take no action for these conditions and response with the designed status:
 * The source patient identifier is not recognized.
