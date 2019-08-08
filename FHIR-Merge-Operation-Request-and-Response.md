@@ -121,5 +121,92 @@ Patient 2<br>
 ```
 
 Patient 2 after merged<br>
+```json
+{  
+   "resourceType":"Patient",
+   "id":"02",
+   "meta":{  
+      "versionId":"2",
+      "lastUpdated":"2019-05-04T19:43:54.599Z"
+   },
+   "identifier":[  
+      {  
+         "use":"official",
+         "type":{  
+            "coding":[  
+               {  
+                  "system":"http://www.hospital-a/localid",
+                  "code":"MRN"
+               }
+            ]
+         },
+         "system":"http://www.hospital-a/localid",
+         "value":"1000000002",
+         "assigner":{  
+            "display":"Hospital A"
+         }
+      }   
+   ],
+   "active":true,
+   "name":[  
+      {  
+         "use":"official",
+         "family":"LINCOLN",
+         "given":"MARY"
+      },
+      {  
+         "use":"old",
+         "family":"WASHINGTON",
+         "given":"MARY"
+      }	  
+   ],
+   "gender":"female",
+   "birthDate":"1954-07-04",
+   "address":[  
+      {  
+         "use":"home",
+         "line":[  
+            "986 Schulist Pathway"
+         ],
+         "city":"Lawrence",
+         "state":"Massachusetts",
+         "postalCode":"01840"
+      },
+      {  
+         "use":"old",
+         "line":[  
+            "456 Main St"
+         ],
+         "city":"West Newbury",
+         "state":"Massachusetts",
+         "postalCode":"01985"
+      }
+   ],
+   "link": [
+	  {
+		"other": {
+			"reference":"Patient/01",
+			"identifer": {  
+				 "use":"old",
+				 "type":{  
+					"coding":[  
+					   {  
+						  "system":"http://www.hospital-a/localid",
+						  "code":"MRN"
+					   }
+					]
+				 },
+				 "system":"http://www.hospital-a/localid",
+				 "value":"1000000001",
+				 "assigner":{  
+					"display":"Hospital A"
+				 }
+			}, 			
+			"display":"Mary WASHINGTON"
+		},
+		"type": "replaces"
+	  }
+   ]   
+}
 
-
+```
