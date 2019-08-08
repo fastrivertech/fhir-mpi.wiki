@@ -78,7 +78,7 @@ An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same pat
 **Step 8:** Query a patient resource with not-existing Id 1000000003 to return 404 Not Found HTTP status code <br>
 
 ## Test Request and Response Messages
-[FHIR Merge Operation Request and Response](FHIR Merge Operation Request and Response)
+[[FHIR Merge Operation Request and Response|FHIR Merge Operation Request and Response]]
 
 ## FHIR UnMerge Patient Resource Test Case
 ***
