@@ -11,13 +11,13 @@ Your FHIR system is configured to handle the following two patient identificatio
       "coding":[  
          {  
             "system":"http://www.hospital-a/localid",
-            "code":"HospitalA",
-            "display":"Hospital A"
+            "code":"MRN",
+            "display":"Hospital A MRN"
          }
       ],
       "text":"Hospital A"
    },
-   "system":"urn:oid:2.16.840.1.113883.3.72.5.9.1",
+   "system":"http://www.hospital-a/localid",
    "value":"XXXXXXXXXX",
    "assigner":{  
       "display":"Hospital A"
@@ -39,7 +39,7 @@ The EMPI master domain is to assign a global unique patient identifier by the un
       ],
       "text":"EMPI Master Domain"
    },
-   "system":"urn:oid:1.3.6.1.4.1.21367.2010.1.1",
+   "system":"http://www.master-domain.com/empi",
    "value":"XXXXXXXXXX",
    "assigner":{  
       "display":"EMPI Master Domain"
@@ -57,23 +57,25 @@ How to update the surviving patient resource with the subsumed patient resource 
 The FHIR system shall detect the following conditions and take no action for these conditions and response with the designed status: 
 * The subsumed patient identifier is not recognized. 
 * The surviving patient identifier is not recognized.
-* The subsumed patient identifier and The surviving patient identifier are the same.
+* The subsumed patient identifier and the surviving patient identifier are the same.
 * The subsumed patient identifier has already been subsumed. 
 * The surviving patient identifier has already been subsumed. 
 
-Merging two patient resources could affect the processing of other systems, and the discussion of the impact is not covered in the current scope.  
+Merging two patient resources could affect the processing of other systems, and the discussion of that impact on the integrated systems is not covered in the current scope.  
  
-Refer to IHE PIX Manager Merge test case.
-
-The patient WASHINGTON MARY registers in the Hospital A with the Id 1000000001. Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but retains the same DOB and other demographics, the patient LINCOLN MARY registers as a new patient in the Hospital A with the Id 1000000002. WASHINGTON MARY and LINCOLN MARY is the same patient. 
+The patient WASHINGTON MARY registers in the Hospital A with the Id 1000000001. Later, WASHINGTON MARY marries and takes on the name LINCOLN and changes her address but retains the same DOB and other demographics, the patient LINCOLN MARY registers as a new patient in the Hospital A with the Id 1000000002. WASHINGTON MARY and LINCOLN MARY is in fact the same patient. 
 
 An operator realizes that WASHINGTON MARY and LINCOLN MARY refer to the same patient, and performs $merge operation to merge these two patient resources.  In result, the patient identifier 100000001 is subsumed, the patient identifier 100000002 is survived, WASHINGTON MARY patient information is merged to LINCOLN MARY patient resource. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY; the FHIR system shall return the updated patient resource of LINCOLN MARY with its patient identifier 1000000002.      
 
 ## Test Steps
 **Step 1:** Create WASHINGTON MARY patient resource in Hospital A domain with Id 1000000001 <br>
-**Step 2:** Create LINCOLN MARY patient resource in the Hospital A domain with Id 1000000002 <br>
-**Step 3:** Merge the patient resource with Id 1000000001 into the patient resource with Id 1000000002  <br>
-**Step 4:** Query the merged patient resource with Id 1000000001  to return the surviving patient resource with Id 1000000002 <br>
+**Step 2:** Query WASHINGTON MARY patient resource with Id 1000000001  to return the WASHINGTON MARY patient resource with Id 1000000001 <br>
+**Step 3:** Create LINCOLN MARY patient resource with a different address in the Hospital A domain with Id 1000000002 <br>
+**Step 4:** Query LINCOLN MARY patient resource with Id 1000000002  to return the LINCOLN MARY patient resource with Id 1000000002 <br>
+**Step 5:** Merge the WASHINGTON MARY patient resource with Id 1000000001 into the LINCOLN MARY patient resource with Id 1000000002  <br>
+**Step 6:** Query the merged patient resource with Id 1000000001  to return the merged patient resource with Id 1000000001 stating active=false and a link to 1000000002<br> (need to discuss options to return)
+**Step 7:** Query the surviving patient resource with Id 1000000002  to return the surviving patient resource with Id 1000000002 <br>
+**Step 8:** Query a patient resource with not-existing Id 1000000003  to return 404 Not Found HTTP status code <br>
 
 ## Test Request and Response Messages
 TBD <br>
@@ -92,11 +94,12 @@ The FHIR system shall detect the following conditions and take no action for the
 * The patient identifier is not the surviving identifier. 
 * The patient identifier has already been unmerged.
  
-In the result of the above $merge operation, WASHINGTON MARY patient resource is merged to LINCOLN MARY patient resource, and LINCOLN MARY patient resource remains. The operator queries the patient identifier 1000000001 of  WASHINGTON MARY to return the surviving patient resource of LINCOLN MARY with its patient identifier 1000000002. An operator unmerges the patient identifier 1000000002 to roll back the previous merging transaction. The update made on the patient resource LINCOLN MARY with its patient identifier 1000000002 has rolled back, the subsumed patient resource WASHINGTON MARY with its patient identifier 1000000001 turns back active. The operator queries the patient identifier 1000000001 to return WASHINGTON MARY patient resource.     
+After $merge operation, an operator unmerges the patient identifier 1000000002 to roll back the previous merging transaction. The update made on the patient resource LINCOLN MARY with its patient identifier 1000000002 has rolled back, the subsumed patient resource WASHINGTON MARY with its patient identifier 1000000001 turns back active. 
 
 ## Test Steps
 **Step 1:** Umerge the patient identifier 1000000002 <br>
 **Step 2:** Query the patient identifier 1000000001 to return WASHINGTON MARY patient resource <br>
+**Step 3:** Query the patient identifier 1000000002 to return LINCOLN MARY patient resource <br>
 
 ## Test Request and Response Messages
 TBD <br>
