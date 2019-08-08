@@ -74,6 +74,7 @@ Patient 1<br>
 }
 ```
 Patient 2<br>
+```json
 {  
    "resourceType":"Patient",
    "id":"02",
@@ -117,6 +118,7 @@ Patient 2<br>
       }
    ]
 }
+```
 
 Patient 2 after merged<br>
 
