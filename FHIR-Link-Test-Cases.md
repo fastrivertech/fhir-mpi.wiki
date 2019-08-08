@@ -2,7 +2,6 @@
 ## FHIR Link Patient Resource Test Case
 ***
 
-
 ## Pre-Condition
 Your FHIR system is configured to handle the following three domains: <br>
 **1. Hospital A**
@@ -13,8 +12,8 @@ Your FHIR system is configured to handle the following three domains: <br>
       "coding":[  
          {  
             "system":"http://www.hospital-a/localid",
-            "code":"HospitalA",
-            "display":"Hospital A"
+            "code":"MRN",
+            "display":"MRN Hospital A"
          }
       ],
       "text":"Hospital A"
@@ -34,8 +33,8 @@ Your FHIR system is configured to handle the following three domains: <br>
       "coding":[  
          {  
             "system":"http://www.hospital-b/localid",
-            "code":"HospitalB",
-            "display":"Hospital B"
+            "code":"MRN",
+            "display":"MRN Hospital B"
          }
       ],
       "text":"Hospital B"
@@ -76,18 +75,18 @@ The goal is to check if your FHIR system can perform $link operation to link two
 
 According to FHIR specification (https://www.hl7.org/fhir/patient.html), there are three scenarios of linking patients: duplicate patient records, distributed patient records, and patient record in a Patient index. The third scenario is a master record or golden record. When a Patient resource is linked/merged, the Patient.Link property is used to indicate that multiple resource instances are referring to the same underlying individual. 
 
-Linking two patient identifiers does not need actual merging of two patient resources. After the link, the involved two patient resources shall remain distinct. For example, Hospital A and Hospital B would retain their own patient resource for the same patient, but two patient identifiers are linked together for the cross-reference. 
+Linking two patient identifiers does not need actual merging of two patient resources. After the link, the involved two patient resources shall remain distinct. For example, Hospital A and Hospital B would retain their own patient resource for the same patient, but two patient identifiers are linked together for the cross-reference. Linking two patient identifiers would generate a golden patient resource in the system based on the underlying EMPI.   
 
-Linking two patient identifiers would generate a golden patient resource in the system based on the underlying EMPI.   
+There are two types of scenarios of link: 1) manual link. 2) automatic link. The underlying EMPI automatically handles the automatic link based on the configured match policy when a match is found. The automatic link is done through “CRUD” operations. The EMPI does not always solve the cases of link automatically; the link operation is used to resolve these cases. The case we test is a manual link.
 
 The FHIR system shall detect the following conditions and take no action for these conditions and response with the designed status:
 * The source patient identifier is not recognized.
 * The target patient identifier is not recognized.
 * The source patient identifier and the target patient identifier has been linked.
 
-There are two types of scenarios of link: 1) manual link. 2) automatic link. The EMPI automatically handles the automatic link based on the configured match policy of the EMPI.   The automatic link complete through “CRUD” operations.  The EMPI does not always solve the cases of link automatically; the link operation is used to resolve these cases. The case we test is a manual link.
+The patient JOHN SMITH registers in the Hospital A with the Id 1000000002, and the patient JOHN SMITH registers in the Hospital B with Id 2000000002 and different address. The two patients are created as two different patients. An operator realizes that JOHN SMITH from Hospital A and JOHN SMITH from Hospital B refer to the same patient, and performs $link operation to link them. In result, the operator queries the patient identifier 1000000002 or the patient identifier 2000000002, the FHIR system shall return both patient resources with the patient identifier 1000000002 and the patient identifier 2000000002.
 
-The patient JOHN SMITH registers in the Hospital A with the Id 1000000002, and the patient JOHN SMITH registers in the Hospital B with Id 2000000002 and different address. Internally, two different master resources (golden records) are created for the patient 1000000002 and the patient 2000000002. An operator realizes that JOHN SMITH from Hospital A and JOHN SMITH from Hospital B refer to the same patient, and performs $link operation to link the patient identifier 1000000002 in Hospital A to the patient identifier 2000000002 in Hospital B. Internally, two different master resources are "merged",  the patient 1000000002 and the patient 2000000002 are linked. In result, the operator queries the patient identifier 1000000002 or the patient identifier 2000000002, the FHIR system shall return both patient resources with the patient identifier 1000000002 and the patient identifier 2000000002.
+Internally, each of the patient 1000000002 and the patient 2000000002 associates with a distinct master patient resource(a golden record). Merging two patients will merge two associated master patient resources also based on the underlying EMPI policy. 
 
 ## Test Steps
 **Step 1:** Create JOHN SMITH patient resource with the Id 1000000002 in Hospital A <br>
@@ -107,7 +106,7 @@ Execute FHIR Link Patient Resource Test Case
 ## Description
 The goal is to check if your FHIR system can perform $unlink operation to unlink two patient identifiers that are involved in the most recent $link operation and rolls back the linking transaction.
 
-In the result of the above $link operation, JOHN SMITH patient resource in Hospital A is linked with JOHN SMITH patient resource in Hospital B. An operator unlinks the patient identifier 1000000002 from the patient identifier 2000000002. Consequently, the operator queries the patient identifier 1000000002 and returns only the patient resource with the patient identifier 1000000002, and queries the patient identifier 2000000002 and returns only the patient resource with the patient identifier 2000000002.
+An operator unlinks the patient identifier 1000000002 from the patient identifier 2000000002. Consequently, the operator queries the patient identifier 1000000002 and returns only the patient resource with the patient identifier 1000000002, and queries the patient identifier 2000000002 and returns only the patient resource with the patient identifier 2000000002.
 
 The FHIR system shall detect the following conditions and take no action for these conditions and response with the designed status:
 * The source patient identifier is not recognized.
