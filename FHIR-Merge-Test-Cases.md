@@ -4,10 +4,8 @@
 ## Pre-Condition
 Your FHIR system is configured to handle the following two patient identification domains: <br>
 **1. Hospital A** <br>
-
-Click to see <details>
-
 ```json
+Click to see <details>
 {  
    "use":"official",
    "type":{  
@@ -26,10 +24,8 @@ Click to see <details>
       "display":"Hospital A"
    }
 }
-```
-
 </details>
-
+```
 **2. EMPI Master Domain** <br>
 
 Click to see <details>
