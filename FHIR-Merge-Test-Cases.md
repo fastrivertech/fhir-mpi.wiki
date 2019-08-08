@@ -3,8 +3,10 @@
 
 ## Pre-Condition
 Your FHIR system is configured to handle the following two patient identification domains: <br>
-**1. Hospital A**
+**1. Hospital A** <br>
+
 Click to see <details>
+
 ```json
 {  
    "use":"official",
@@ -25,9 +27,13 @@ Click to see <details>
    }
 }
 ```
+
 </details>
+
 **2. EMPI Master Domain** <br>
+
 Click to see <details>
+
 The EMPI master domain is to assign a global unique patient identifier by the underlying EMPI for a golden patient resource:
 ```json
 {  
@@ -49,7 +55,9 @@ The EMPI master domain is to assign a global unique patient identifier by the un
    }
 }
 ```
+
 </details>
+
 ## Description
 
 The goal is to check if your FHIR system can perform $merge operation to merge two existing patient resources when two patient resources are found to refer to the same patient from a specific patient identification source domain (or the same patient identification source system or the same patient identification assigner). 
