@@ -12,7 +12,7 @@ where the value of [code] matches Identifier.value, and the value of [system] ma
 The first identifier is the target/surviving patient identifier; the second identifier is the source/merged patient identifier; the operation merges the second identifier to the first identifier.  In result, the first identifier is survived, and the second identifier is subsumed.  The request body is not required. <br>
 
 For example, <br>
-[base]/Patient/$merge?patient.identifier=http://www.hospital-b/localid|2000000001&patient.identifier=http://www.hospital-a/localid|1000000001 <br>
+[base]/Patient/$merge?patient.identifier=http://www.hospital-a/localid|2000000001&patient.identifier=http://www.hospital-a/localid|1000000001 <br>
 
 [headers] <br>
 Accept: application/fhir+json;charset=UTF-8 <br>	
