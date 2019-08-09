@@ -40,6 +40,10 @@ Patient 1 <br>
 {  
    "resourceType":"Patient",
    "id":"01",
+   "meta":{  
+      "versionId":"1",
+      "lastUpdated":"2019-05-04T19:43:54.599Z"
+   },
    "identifier":[  
       {  
          "use":"official",
@@ -86,7 +90,11 @@ Patient 2 <br>
 ```json
 {  
    "resourceType":"Patient",
-   "id":"01",
+   "id":"02",
+   "meta":{  
+      "versionId":"1",
+      "lastUpdated":"2019-05-04T19:43:54.599Z"
+   },
    "identifier":[  
       {  
          "use":"official",
@@ -130,7 +138,155 @@ Patient 2 <br>
 ```
 
 Patient 1 after linked <br>
+```json
+{  
+   "resourceType":"Patient",
+   "id":"01",
+   "meta":{  
+      "versionId":"2",
+      "lastUpdated":"2019-05-04T19:43:54.599Z"
+   },
+   "identifier":[  
+      {  
+         "use":"official",
+         "type":{  
+            "coding":[  
+               {  
+                  "system":"http://www.hospital-a/localid",
+                  "code":"MRN"
+               }
+            ]
+         },
+         "system":"http://www.hospital-a/localid",
+         "value":"1000000001",
+         "assigner":{  
+            "display":"Hospital A"
+         }
+      }   
+   ],
+   "active":true,
+   "name":[  
+      {  
+         "use":"official",
+         "family": "JOHN",
+         "given": "SMITH"
+      }	  
+   ],
+   "gender":"male",
+   "birthDate":"1970-08-08",
+   "address":[  
+      {  
+         "use":"home",
+         "line":[  
+            "585 LEBANON STREET"
+         ],
+         "city":"MELROSE",
+         "state":"MA",
+         "postalCode":"02176"
+      }
+   ],
+   "link": [
+	  {
+		"other": {
+			"reference":"Patient/02",
+			"identifer": {  
+				 "use":"official",
+				 "type":{  
+					"coding":[  
+					   {  
+						  "system":"http://www.hospital-b/localid",
+						  "code":"MRN"
+					   }
+					]
+				 },
+				 "system":"http://www.hospital-b/localid",
+				 "value":"2000000001",
+				 "assigner":{  
+					"display":"Hospital B"
+				 }
+			}, 			
+			"display":"JOHN SMITH"
+		},
+		"type": "seealso"
+	  }
+   ]      
+}
+
+```
 
 Patient 2 after linked <br>
-
+```json
+{  
+   "resourceType":"Patient",
+   "id":"02",
+   "meta":{  
+      "versionId":"2",
+      "lastUpdated":"2019-05-04T19:43:54.599Z"
+   },
+   "identifier":[  
+      {  
+         "use":"official",
+         "type":{  
+            "coding":[  
+               {  
+                  "system":"http://www.hospital-b/localid",
+                  "code":"MRN"
+               }
+            ]
+         },
+         "system":"http://www.hospital-b/localid",
+         "value":"2000000001",
+         "assigner":{  
+            "display":"Hospital B"
+         }
+      }   
+   ],
+   "active":true,
+   "name":[  
+      {  
+         "use":"official",
+         "family": "JOHN",
+         "given": "SMITH"
+      }	  
+   ],
+   "gender":"male",
+   "birthDate":"1970-08-08",
+   "address":[  
+      {  
+         "use":"home",
+         "line":[  
+            "680 CENTER STREET"
+         ],
+         "city":"BROCKTON",
+         "state":"MA",
+         "postalCode":"02302"
+      }
+   ],
+   "link": [
+	  {
+		"other": {
+			"reference":"Patient/01",
+			"identifer": {  
+				 "use":"official",
+				 "type":{  
+					"coding":[  
+					   {  
+						  "system":"http://www.hospital-a/localid",
+						  "code":"MRN"
+					   }
+					]
+				 },
+				 "system":"http://www.hospital-a/localid",
+				 "value":"1000000001",
+				 "assigner":{  
+					"display":"Hospital A"
+				 }
+			}, 			
+			"display":"JOHN SMITH"
+		},
+		"type": "seealso"
+	  }
+   ]      
+}
+```
 
