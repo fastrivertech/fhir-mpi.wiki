@@ -35,3 +35,102 @@ Location:  [base]/Patient/[id]/_history/[vid]
 Content-Type:  application/fhir-json;charset=UTF=8
 ```
 
+Patient 1 <br>
+```json
+{  
+   "resourceType":"Patient",
+   "id":"01",
+   "identifier":[  
+      {  
+         "use":"official",
+         "type":{  
+            "coding":[  
+               {  
+                  "system":"http://www.hospital-a/localid",
+                  "code":"MRN"
+               }
+            ]
+         },
+         "system":"http://www.hospital-a/localid",
+         "value":"1000000001",
+         "assigner":{  
+            "display":"Hospital A"
+         }
+      }   
+   ],
+   "active":true,
+   "name":[  
+      {  
+         "use":"official",
+         "family": "WASHINTON",
+         "given": "MARY"
+      }	  
+   ],
+   "gender":"female",
+   "birthDate":"1954-07-04",
+   "address":[  
+      {  
+         "use":"home",
+         "line":[  
+            "456 Main St"
+         ],
+         "city":"West Newbury",
+         "state":"Massachusetts",
+         "postalCode":"01985"
+      }
+   ]
+}
+```
+
+Patient 2 <br>
+```json
+{  
+   "resourceType":"Patient",
+   "id":"02",
+   "identifier":[  
+      {  
+         "use":"official",
+         "type":{  
+            "coding":[  
+               {  
+                  "system":"http://www.hospital-b/localid",
+                  "code":"MRN"
+               }
+            ]
+         },
+         "system":"http://www.hospital-b/localid",
+         "value":"2000000001",
+         "assigner":{  
+            "display":"Hospital B"
+         }
+      }   
+   ],
+   "active":true,
+   "name":[  
+      {  
+         "use":"official",
+         "family": "LINCOLIN",
+         "given": "MARY"
+      }	  
+   ],
+   "gender":"female",
+   "birthDate":"1954-07-04",
+   "address":[  
+      {  
+         "use":"home",
+         "line":[  
+            "986 Schulist Pathway"
+         ],
+         "city":"Lawrence",
+         "state":"Massachusetts",
+         "postalCode":"01840"
+      }
+   ]
+}
+```
+
+Patient 1 after linked <br>
+
+Patient 2 after linked <br>
+
+
