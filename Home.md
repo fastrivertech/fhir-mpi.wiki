@@ -1,3 +1,4 @@
-Welcome to the FHIR-EMPI project wiki!
 
-![Test](https://github.com/fastrivertech/fhir-mpi/blob/master/images/fhir-empi-integrated.jpeg)
+## Integration with FHIR and EMPI
+
+![Integration with FHIR and EMPI](https://github.com/fastrivertech/fhir-mpi/blob/master/images/fhir-empi-integrated.jpeg)
