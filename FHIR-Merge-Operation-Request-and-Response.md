@@ -28,12 +28,14 @@ GET [base]/Patient/[merged Id] <br>
 The server returns 200 Found HTTP status code with a patient resource stating active=false + link to [surviving Id] (refer to 3 options of DevDays). The server returns 404 Not Found HTTP status code if the id is not found. <br>
 
 For an example of a response, <br>
+```json
 HTTP 200 OK <br>
 Date: Sat, 09 Feb 2013 16:09:50 GMT <br>
 Last-Modified: Sat, 02 Feb 2013 12:02:47 GMT <br> 
 ETag:  “W/2” <br>
 Location:  [base]/Patient/[id]/_history/[vid] <br>
 Content-Type:  application/fhir-json;charset=UTF=8 <br>
+```
 
 Patient 1<br>
 ```json
