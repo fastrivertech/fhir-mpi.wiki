@@ -25,3 +25,13 @@ After the link, <br>
 GET [base]/Patient/[source Id] or [target Id] <br>
 The server returns 200 OK HTTP status code with a patient resource with a link to refer to the target or source patient resource. The server returns 404 Not Found HTTP status code if the id is not found. <br>
 
+For an example of a response, <br>
+```json
+HTTP 200 OK
+Date: Sat, 09 Feb 2013 16:09:50 GMT
+Last-Modified: Sat, 02 Feb 2013 12:02:47 GMT  
+ETag:  “W/2”
+Location:  [base]/Patient/[id]/_history/[vid]
+Content-Type:  application/fhir-json;charset=UTF=8
+```
+
