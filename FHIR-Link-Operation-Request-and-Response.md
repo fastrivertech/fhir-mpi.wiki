@@ -22,8 +22,6 @@ If the parameters are not valid, the server shall respond with a 400  Bad Reques
 
 After the link, <br>
 
-GET [base]/Patient/[source Id] <br>
-The server returns 200 OK HTTP status code with a patient resource with a link to refer to the target patient resource. The server returns 404 Not Found HTTP status code if the id is not found. <br>
+GET [base]/Patient/[source Id] or [target Id] <br>
+The server returns 200 OK HTTP status code with a patient resource with a link to refer to the target or source patient resource. The server returns 404 Not Found HTTP status code if the id is not found. <br>
 
-GET [base]/Patient/[target Id] <br>
-The server returns 200 OK HTTP status code with a patient resource with a link to refer to the source patient resource. The server returns 404 Not Found HTTP status code if the id is not found. <br>
