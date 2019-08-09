@@ -62,21 +62,21 @@ Patient 1 <br>
    "name":[  
       {  
          "use":"official",
-         "family": "WASHINTON",
-         "given": "MARY"
+         "family": "JOHN",
+         "given": "SMITH"
       }	  
    ],
-   "gender":"female",
-   "birthDate":"1954-07-04",
+   "gender":"male",
+   "birthDate":"1970-08-08",
    "address":[  
       {  
          "use":"home",
          "line":[  
-            "456 Main St"
+            "585 LEBANON STREET"
          ],
-         "city":"West Newbury",
-         "state":"Massachusetts",
-         "postalCode":"01985"
+         "city":"MELROSE",
+         "state":"MA",
+         "postalCode":"02176"
       }
    ]
 }
@@ -86,7 +86,7 @@ Patient 2 <br>
 ```json
 {  
    "resourceType":"Patient",
-   "id":"02",
+   "id":"01",
    "identifier":[  
       {  
          "use":"official",
@@ -109,21 +109,21 @@ Patient 2 <br>
    "name":[  
       {  
          "use":"official",
-         "family": "LINCOLIN",
-         "given": "MARY"
+         "family": "JOHN",
+         "given": "SMITH"
       }	  
    ],
-   "gender":"female",
-   "birthDate":"1954-07-04",
+   "gender":"male",
+   "birthDate":"1970-08-08",
    "address":[  
       {  
          "use":"home",
          "line":[  
-            "986 Schulist Pathway"
+            "680 CENTER STREET"
          ],
-         "city":"Lawrence",
-         "state":"Massachusetts",
-         "postalCode":"01840"
+         "city":"BROCKTON",
+         "state":"MA",
+         "postalCode":"02302"
       }
    ]
 }
