@@ -13,10 +13,10 @@ Content-Type: application/fhir+json;charset=UTF-8 <br>
 identifier=[system]|[code]& identifier=[system]|[code] <br>
 where the value of [code] matches Identifier.value, and the value of [system] matches the system property of the Identifier or Coding
 
-The first identifier is the source patient id; the second identifier is the target patient identifier; the operation links the second identifier to the first identifier.  In result,  both patients are connected but remain distinct. <br>
+The first identifier is the target patient id; the second identifier is the source patient identifier; the operation links the second identifier to the first identifier.  In result,  both patients are connected but remain distinct. <br>
 
 For example, <br>
-PUT [base]/Patient/$link?patient.identifier=http://www.hospital-a/localid|2000000002&patient.identifier=http://www.hospital-b/localid|1000000002
+PUT [base]/Patient/$link?patient.identifier=http://www.hospital-a/localid|1000000001&patient.identifier=http://www.hospital-b/localid|2000000001
 
 If the parameters are not valid, the server shall respond with a 400  Bad Request HTTP status code; and shall provide an OperationOutcome identifying the issues. If the identifier is not found, the server shall respond with a 404  Not Found HTTP status code; and shall provide an OperationOutcome identifying the. If the operation is successful, the server shall return a 202  Accepted HTTP status code if the identifier has been linked; the server shall return a 200 OK HTTP status code if the link is executed successfully with a Last-Modified header, an ETag header which contains the new versionId of the target resource, and a Location header of the target resource. Optionally, the server responds with a body of a target patient resource containing a link to refer to the source patient resource. The request body is not required. <br>
 
