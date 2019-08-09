@@ -1,6 +1,7 @@
 ## FHIR Link Operation
 
 The link operation links two patients from the same organization by using patient identifiers.  The link operation is performed by an HTTP PUT command as shown: <br>
+
 PUT [base]/Patient/$link?[parameters] {&_format=[mime-type]} <br>
 [headers] <br>
 
