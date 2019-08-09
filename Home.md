@@ -1,3 +1,3 @@
 Welcome to the FHIR-EMPI project wiki!
 
-[[images/fhir-empi-integrated.jpeg]]
+![](https://github.com/fastrivertech/fhir-mpi/tree/master/images/fhir-empi-integrated.jpeg)
